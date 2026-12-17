@@ -53,7 +53,7 @@ slice 还可以 `copy`。这里我们创建一个空的和 `s` 有相同长度�
 	fmt.Println("cpy:", c)
 ```
 
-slice 支持通过 `slice[low:high]` 语法进行“切片”操作。例如，右边的操作可以得到一个包含元素 `s[2]`、`s[3]` 和 `s[4]` 的 slice。
+slice 支持通过 `slice[low:high]` 语法进行“切片”操作。例如，下面的操作可以得到一个包含元素 `s[2]`、`s[3]` 和 `s[4]` 的 slice。
 
 ```go
 	l := s[2:5]

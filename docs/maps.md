@@ -60,7 +60,7 @@ func main() {
 	fmt.Println("prs:", prs)
 ```
 
-你也可以通过右边的语法在一行代码中声明并初始化一个新的 map。
+你也可以通过下面的语法在一行代码中声明并初始化一个新的 map。
 
 ```go
 	n := map[string]int{"foo": 1, "bar": 2}

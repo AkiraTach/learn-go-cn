@@ -6,7 +6,8 @@
 //   source/examples/<slug>/<slug>.sh   shell session; # comments are docs
 //
 // Segment parsing replicates tools/generate.go parseSegs from upstream:
-// a line matching ^(\s*(//|#)\s|\s*//$) is docs, anything else is code;
+// a line matching ^(\s*(//|#)\s|\s*//$) is docs, anything else is code
+// (with one widening for CJK comment starts; see docsPat below);
 // blank lines reset the current run, and a new segment starts when the
 // kind switches after the current segment already holds that kind.
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs'
@@ -17,7 +18,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const srcDir = join(root, 'source')
 const docsDir = join(root, 'docs')
 
-const docsPat = /^(\s*(\/\/|#)\s|\s*\/\/$)/
+// Upstream requires whitespace after //; Chinese comments may start
+// directly with a CJK or full-width character (e.g. "//（…"), which
+// upstream would misread as code. Accept those as docs too; directives
+// like //go:embed stay code because 'g' is neither.
+const docsPat = /^(\s*(\/\/|#)(?=[\s\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef])|\s*\/\/$)/
 
 function parseSegs(text) {
   const segs = []
@@ -33,7 +38,7 @@ function parseSegs(text) {
     const newDocs = lastSeen === '' || (lastSeen !== 'docs' && last && last.docs !== '')
     const newCode = lastSeen === '' || (lastSeen !== 'code' && last && last.code !== '')
     if (matchDocs) {
-      const trimmed = line.replace(docsPat, '')
+      const trimmed = line.replace(docsPat, '').replace(/^\s/, '')
       if (newDocs || !last) segs.push({ docs: trimmed, code: '' })
       else last.docs += '\n' + trimmed
       lastSeen = 'docs'
@@ -96,11 +101,24 @@ function escapeAngles(text) {
     .join('')
 }
 
+// Upstream prose was written for a two-column layout (docs left, code
+// right); in this single-column layout "右边" references point nowhere.
+// Rewrite those, plus one duplicated-character typo in the translation,
+// at conversion time so regeneration keeps the fixes.
+const PROSE_FIXES = [
+  ['，右边是完整的程序代码', '，下面是完整的程序代码'],
+  ['可以简写为右边这样', '可以简写为下面这样'],
+  ['右边的操作可以得到', '下面的操作可以得到'],
+  ['通过右边的语法', '通过下面的语法'],
+  ['先将将代码放到', '先将代码放到'],
+]
+
 function renderSegs(segs, lang, slugs) {
   const out = []
   for (const seg of segs) {
     if (seg.docs.trim() !== '') {
       let docs = joinDocLines(seg.docs)
+      for (const [from, to] of PROSE_FIXES) docs = docs.split(from).join(to)
       docs = docs.replace(/\]\(([a-z0-9-]+)\)/g, (m, slug) =>
         slugs.has(slug) ? `](/${slug})` : m,
       )

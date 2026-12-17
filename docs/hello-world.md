@@ -1,6 +1,6 @@
 # Hello World
 
-我们的第一个程序将打印传说中的“hello world”，右边是完整的程序代码。
+我们的第一个程序将打印传说中的“hello world”，下面是完整的程序代码。
 
 ```go
 package main
@@ -18,7 +18,7 @@ func main() {
 
 ## 运行
 
-要运行这个程序，先将将代码放到名为 `hello-world.go`的文件中，然后执行 `go run`。
+要运行这个程序，先将代码放到名为 `hello-world.go`的文件中，然后执行 `go run`。
 
 ```sh
 $ go run hello-world.go
