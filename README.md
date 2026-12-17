@@ -10,7 +10,7 @@
 - 中文翻译：[gobyexample-cn](https://github.com/gobyexample-cn/gobyexample)
 - 许可：[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)（见 [LICENSE](./LICENSE)）
 
-本站仅做排版转换（上游 Go 生成器 → VitePress），示例内容与翻译归原作者与翻译者所有。
+本站以排版转换为主（上游 Go 生成器 → VitePress），示例内容与翻译归原作者与翻译者所有。中文上游暂缺的 4 个示例（枚举、迭代器遍历、自定义错误、TCP 服务端）由本站按英文原站译出，同样遵循 CC BY-NC-SA 3.0。
 
 ## 本地运行
 

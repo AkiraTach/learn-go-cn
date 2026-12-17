@@ -84,6 +84,10 @@
     "link": "/interfaces"
   },
   {
+    "text": "枚举",
+    "link": "/enums"
+  },
+  {
     "text": "Embedding",
     "link": "/embedding"
   },
@@ -92,8 +96,16 @@
     "link": "/generics"
   },
   {
+    "text": "迭代器遍历",
+    "link": "/range-over-iterators"
+  },
+  {
     "text": "错误处理",
     "link": "/errors"
+  },
+  {
+    "text": "自定义错误",
+    "link": "/custom-errors"
   },
   {
     "text": "协程",
@@ -302,6 +314,10 @@
   {
     "text": "HTTP 服务端",
     "link": "/http-servers"
+  },
+  {
+    "text": "TCP 服务端",
+    "link": "/tcp-server"
   },
   {
     "text": "Context",
