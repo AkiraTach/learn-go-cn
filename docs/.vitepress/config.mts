@@ -7,6 +7,10 @@ export default defineConfig({
   description: '通过带注释的示例程序学习 Go 语言',
   base: '/gobyexample-cn-vitepress/',
 
+  sitemap: {
+    hostname: 'https://akiratach.github.io/gobyexample-cn-vitepress/',
+  },
+
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
