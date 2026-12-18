@@ -1,6 +1,6 @@
 $ go run strings-and-runes.go
 Len: 18
-e0 b8 aa e0 b8 a7 e0 b8 b1 e0 b8 aa e0 b8 94 e0 b8 b5
+e0 b8 aa e0 b8 a7 e0 b8 b1 e0 b8 aa e0 b8 94 e0 b8 b5 
 Rune count: 6
 U+0E2A 'ส' starts at 0
 U+0E27 'ว' starts at 3

@@ -38,7 +38,7 @@ func main() {
 	fmt.Println()
 ```
 
-要计算字符串中有多少rune，我们可以使用`utf8`包。注意`RuneCountInString`的运行时取决于字符串的大小。因为它必须按顺序解码每个 UTF-8 rune。一些泰语字符由多个 UTF-8 code point 表示，所以这个计数的结果可能会令人惊讶。
+要计算字符串中有多少 rune，我们可以使用 `utf8` 包。注意 `RuneCountInString` 的运行时取决于字符串的大小，因为它必须按顺序解码每个 UTF-8 rune。一些泰语字符由可以跨越多个字节的 UTF-8 code point 表示，所以这个计数的结果可能会令人惊讶。
 
 ```go
 	fmt.Println("Rune count:", utf8.RuneCountInString(s))
@@ -90,7 +90,7 @@ func examineRune(r rune) {
 ```sh
 $ go run strings-and-runes.go
 Len: 18
-e0 b8 aa e0 b8 a7 e0 b8 b1 e0 b8 aa e0 b8 94 e0 b8 b5
+e0 b8 aa e0 b8 a7 e0 b8 b1 e0 b8 aa e0 b8 94 e0 b8 b5 
 Rune count: 6
 U+0E2A 'ส' starts at 0
 U+0E27 'ว' starts at 3

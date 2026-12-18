@@ -56,7 +56,7 @@ func main() {
 ## 运行
 
 ```sh
-$ go run methods.go
+$ go run methods.go 
 area:  50
 perim: 30
 area:  50

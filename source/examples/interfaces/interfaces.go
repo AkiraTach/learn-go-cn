@@ -46,6 +46,15 @@ func measure(g geometry) {
 	fmt.Println(g.perim())
 }
 
+// 有时我们需要知道一个接口值的运行时类型。
+// 一种方法是像这里这样使用*类型断言*；
+// 另一种方法是使用[类型 `switch`](switch)。
+func detectCircle(g geometry) {
+	if c, ok := g.(circle); ok {
+		fmt.Println("circle with radius", c.radius)
+	}
+}
+
 func main() {
 	r := rect{width: 3, height: 4}
 	c := circle{radius: 5}
@@ -54,4 +63,7 @@ func main() {
 	// 所以我们可以将其实例作为 `measure` 的参数。
 	measure(r)
 	measure(c)
+
+	detectCircle(r)
+	detectCircle(c)
 }

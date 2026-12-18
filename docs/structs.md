@@ -25,7 +25,7 @@ type person struct {
 func newPerson(name string) *person {
 ```
 
-您可以安全地返回指向局部变量的指针，因为局部变量将在函数的作用域中继续存在。
+Go 是垃圾回收的语言；你可以安全地返回指向局部变量的指针——只有当没有活跃引用指向它时，它才会被垃圾回收器清理。
 
 ```go
 	p := person{name: name}
@@ -75,31 +75,45 @@ func main() {
 	fmt.Println(s.name)
 ```
 
-也可以对结构体指针使用`.` - 指针会被自动解引用。
+结构体是可变(mutable)的。
+
+```go
+	s.age = 51
+	fmt.Println(s)
+```
+
+对结构体指针也可以使用点号——指针会被自动解引用。
 
 ```go
 	sp := &s
+	sp.age = 52
 	fmt.Println(sp.age)
 ```
 
 结构体是可变(mutable)的。
 
 ```go
-	sp.age = 51
-	fmt.Println(sp.age)
+	dog := struct {
+		name   string
+		isGood bool
+	}{
+		"Rex",
+		true,
+	}
+	fmt.Println(dog)
 }
 ```
 
 ## 运行
 
 ```sh
-$ go run structs.go
 {Bob 20}
 {Alice 30}
 {Fred 0}
 &{Ann 40}
 &{Jon 42}
 Sean
-50
-51
+{Sean 51}
+52
+{Rex true}
 ```

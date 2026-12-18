@@ -5,6 +5,7 @@ $ go run interfaces.go
 {5}
 78.53981633974483
 31.41592653589793
+circle with radius 5
 
-# 要学习更多关于 Go 接口的知识，
-# 可以看看这篇[很棒的博文](http://jordanorelli.tumblr.com/post/32665860244/how-to-use-interfaces-in-go)。
+# 要了解 Go 接口的内部工作原理，
+# 可以看看这篇[博客文章](https://research.swtch.com/interfaces)。

@@ -65,6 +65,16 @@ func measure(g geometry) {
 }
 ```
 
+有时我们需要知道一个接口值的运行时类型。一种方法是像这里这样使用*类型断言*；另一种方法是使用[类型 `switch`](/switch)。
+
+```go
+func detectCircle(g geometry) {
+	if c, ok := g.(circle); ok {
+		fmt.Println("circle with radius", c.radius)
+	}
+}
+```
+
 ```go
 func main() {
 	r := rect{width: 3, height: 4}
@@ -76,6 +86,11 @@ func main() {
 ```go
 	measure(r)
 	measure(c)
+```
+
+```go
+	detectCircle(r)
+	detectCircle(c)
 }
 ```
 
@@ -89,6 +104,7 @@ $ go run interfaces.go
 {5}
 78.53981633974483
 31.41592653589793
+circle with radius 5
 ```
 
-要学习更多关于 Go 接口的知识，可以看看这篇[很棒的博文](http://jordanorelli.tumblr.com/post/32665860244/how-to-use-interfaces-in-go)。
+要了解 Go 接口的内部工作原理，可以看看这篇[博客文章](https://research.swtch.com/interfaces)。
