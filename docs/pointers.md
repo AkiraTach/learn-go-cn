@@ -48,6 +48,15 @@ func main() {
 
 ```go
 	fmt.Println("pointer:", &i)
+```
+
+可以使用内建函数 `new` 创建一个指向新值的指针。
+
+```go
+	p := new(42)
+	fmt.Println("value at *p:", *p)
+	zeroptr(p)
+	fmt.Println("value at *p:", *p)
 }
 ```
 
@@ -61,4 +70,6 @@ initial: 1
 zeroval: 1
 zeroptr: 0
 pointer: 0x42131100
+value at *p: 42
+value at *p: 0
 ```

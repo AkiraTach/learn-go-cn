@@ -45,7 +45,7 @@ Go 会自动推断已经有初始值的变量的类型。
 `:=` 语法是声明并初始化变量的简写，例如 `var f string = "short"` 可以简写为下面这样。
 
 ```go
-	f := "short"
+	f := "apple"
 	fmt.Println(f)
 }
 ```
@@ -58,5 +58,5 @@ initial
 1 2
 true
 0
-short
+apple
 ```

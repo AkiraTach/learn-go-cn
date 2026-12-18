@@ -11,7 +11,7 @@ func main() {
 
 	// 一个基本的 `switch`。
 	i := 2
-	fmt.Print("write ", i, " as ")
+	fmt.Print("Write ", i, " as ")
 	switch i {
 	case 1:
 		fmt.Println("one")
@@ -42,7 +42,7 @@ func main() {
 
 	// 类型开关 (`type switch`) 比较类型而非值。可以用来发现一个接口值的类型。
 	// 在这个例子中，变量 `t` 在每个分支中会有相应的类型。
-	whatAmI := func(i interface{}) {
+	whatAmI := func(i any) {
 		switch t := i.(type) {
 		case bool:
 			fmt.Println("I'm a bool")

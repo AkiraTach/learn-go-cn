@@ -32,6 +32,14 @@ func main() {
 	}
 ```
 
+逻辑运算符 `&&` 和 `||` 在条件判断中经常很有用。
+
+```go
+	if 8%2 == 0 || 7%2 == 0 {
+		fmt.Println("either 8 or 7 are even")
+	}
+```
+
 在条件语句之前可以有一个声明语句；在这里声明的变量可以在这个语句所有的条件分支中使用。
 
 ```go
@@ -50,9 +58,10 @@ func main() {
 ## 运行
 
 ```sh
-$ go run if-else.go 
+$ go run if-else.go
 7 is odd
 8 is divisible by 4
+either 8 or 7 are even
 9 has 1 digit
 ```
 

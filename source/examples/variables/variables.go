@@ -26,6 +26,6 @@ func main() {
 
 	// `:=` 语法是声明并初始化变量的简写，
 	// 例如 `var f string = "short"` 可以简写为右边这样。
-	f := "short"
+	f := "apple"
 	fmt.Println(f)
 }

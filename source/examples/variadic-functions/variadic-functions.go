@@ -10,6 +10,8 @@ import "fmt"
 func sum(nums ...int) {
 	fmt.Print(nums, " ")
 	total := 0
+	// 在函数内部，`nums` 的类型等价于 `[]int`。我们可以调用 `len(nums)`，
+	// 用 `range` 遍历它，等等。
 	for _, num := range nums {
 		total += num
 	}

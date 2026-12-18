@@ -32,4 +32,10 @@ func main() {
 
 	// 指针也是可以被打印的。
 	fmt.Println("pointer:", &i)
+
+	// 可以使用内建函数 `new` 创建一个指向新值的指针。
+	p := new(42)
+	fmt.Println("value at *p:", *p)
+	zeroptr(p)
+	fmt.Println("value at *p:", *p)
 }

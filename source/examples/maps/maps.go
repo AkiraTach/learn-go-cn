@@ -3,7 +3,10 @@
 
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"maps"
+)
 
 func main() {
 
@@ -19,13 +22,21 @@ func main() {
 
 	// 使用 `name[key]` 来获取一个键的值。
 	v1 := m["k1"]
-	fmt.Println("v1: ", v1)
+	fmt.Println("v1:", v1)
+
+	// 使用 `name[key]` 来获取一个键的值。
+	v3 := m["k3"]
+	fmt.Println("v3:", v3)
 
 	// 内建函数 `len` 可以返回一个 map 的键值对数量。
 	fmt.Println("len:", len(m))
 
 	// 内建函数 `delete` 可以从一个 map 中移除键值对。
 	delete(m, "k2")
+	fmt.Println("map:", m)
+
+	// 要删除 map 中的*所有*键值对，使用内建函数 `clear`。
+	clear(m)
 	fmt.Println("map:", m)
 
 	// 当从一个 map 中取值时，还有可以选择是否接收的第二个返回值，该值表明了 map 中是否存在这个键。
@@ -37,4 +48,10 @@ func main() {
 	// 你也可以通过右边的语法在一行代码中声明并初始化一个新的 map。
 	n := map[string]int{"foo": 1, "bar": 2}
 	fmt.Println("map:", n)
+
+	// 你也可以通过右边的语法在一行代码中声明并初始化一个新的 map。
+	n2 := map[string]int{"foo": 1, "bar": 2}
+	if maps.Equal(n, n2) {
+		fmt.Println("n == n2")
+	}
 }

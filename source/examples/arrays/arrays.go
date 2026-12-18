@@ -25,12 +25,27 @@ func main() {
 	b := [5]int{1, 2, 3, 4, 5}
 	fmt.Println("dcl:", b)
 
+	// 也可以使用 `...` 让编译器帮你数元素个数。
+	b = [...]int{1, 2, 3, 4, 5}
+	fmt.Println("dcl:", b)
+
+	// 如果用 `:` 指定下标，中间的元素会被置为零值。
+	b = [...]int{100, 3: 400, 500}
+	fmt.Println("idx:", b)
+
 	// 数组类型是一维的，但是你可以组合构造多维的数据结构。
 	var twoD [2][3]int
-	for i := 0; i < 2; i++ {
-		for j := 0; j < 3; j++ {
+	for i := range 2 {
+		for j := range 3 {
 			twoD[i][j] = i + j
 		}
+	}
+	fmt.Println("2d: ", twoD)
+
+	// 也可以一次性创建并初始化多维数组。
+	twoD = [2][3]int{
+		{1, 2, 3},
+		{1, 2, 3},
 	}
 	fmt.Println("2d: ", twoD)
 }

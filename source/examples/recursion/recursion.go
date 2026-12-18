@@ -16,17 +16,18 @@ func fact(n int) int {
 func main() {
 	fmt.Println(fact(7))
 
-	// 闭包也可以是递归的，但这要求在定义闭包之前用类型化的 `var` 显式声明闭包。
+	// 匿名函数也可以是递归的，但这要求在定义函数之前，
+	// 用 `var` 显式声明一个变量来存储这个函数。
 	var fib func(n int) int
 
 	fib = func(n int) int {
 		if n < 2 {
 			return n
 		}
-		return fib(n-1) + fib(n-2)
 
 		// 由于 `fib` 之前在 `main` 中声明过，
 		// 因此 Go 知道在这里用 `fib` 调用哪个函数。
+		return fib(n-1) + fib(n-2)
 	}
 
 	fmt.Println(fib(7))

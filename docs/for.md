@@ -27,8 +27,16 @@ func main() {
 经典的初始/条件/后续 `for` 循环。
 
 ```go
-	for j := 7; j <= 9; j++ {
+	for j := 0; j < 3; j++ {
 		fmt.Println(j)
+	}
+```
+
+另一种实现基本的“做 N 次”迭代的方式是对整数使用 `range`。
+
+```go
+	for i := range 3 {
+		fmt.Println("range", i)
 	}
 ```
 
@@ -44,7 +52,7 @@ func main() {
 你也可以使用 `continue` 直接进入下一次循环。
 
 ```go
-	for n := 0; n <= 5; n++ {
+	for n := range 6 {
 		if n%2 == 0 {
 			continue
 		}
@@ -60,9 +68,12 @@ $ go run for.go
 1
 2
 3
-7
-8
-9
+0
+1
+2
+range 0
+range 1
+range 2
 loop
 1
 3

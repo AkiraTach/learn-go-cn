@@ -2,15 +2,25 @@
 
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 func main() {
 
 	// 与数组不同，slice 的类型仅由它所包含的元素的类型决定（与元素个数无关）。
 	// 要创建一个长度不为 0 的空 slice，需要使用内建函数 `make`。
 	// 这里我们创建了一个长度为 3 的 `string` 类型的 slice（初始值为零值）。
-	s := make([]string, 3)
-	fmt.Println("emp:", s)
+	var s []string
+	fmt.Println("uninit:", s, s == nil, len(s) == 0)
+
+	// 要创建一个长度不为 0 的空 slice，需要使用内建函数 `make`。
+	// 这里我们创建了一个长度为 3 的 `string` 类型的 slice（初始值为零值）。
+	// 默认情况下，新 slice 的容量等于它的长度；如果我们提前知道
+	// slice 会增长，可以给 `make` 额外传一个参数，显式指定容量。
+	s = make([]string, 3)
+	fmt.Println("emp:", s, "len:", len(s), "cap:", cap(s))
 
 	// 我们可以和数组一样设置和得到值
 	s[0] = "a"
@@ -52,12 +62,18 @@ func main() {
 	t := []string{"g", "h", "i"}
 	fmt.Println("dcl:", t)
 
+	// `slices` 包提供了许多实用的 slice 工具函数。
+	t2 := []string{"g", "h", "i"}
+	if slices.Equal(t, t2) {
+		fmt.Println("t == t2")
+	}
+
 	// Slice 可以组成多维数据结构。内部的 slice 长度可以不一致，这一点和多维数组不同。
 	twoD := make([][]int, 3)
-	for i := 0; i < 3; i++ {
+	for i := range 3 {
 		innerLen := i + 1
 		twoD[i] = make([]int, innerLen)
-		for j := 0; j < innerLen; j++ {
+		for j := range innerLen {
 			twoD[i][j] = i + j
 		}
 	}

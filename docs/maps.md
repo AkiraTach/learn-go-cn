@@ -7,7 +7,10 @@ package main
 ```
 
 ```go
-import "fmt"
+import (
+	"fmt"
+	"maps"
+)
 ```
 
 ```go
@@ -37,7 +40,14 @@ func main() {
 
 ```go
 	v1 := m["k1"]
-	fmt.Println("v1: ", v1)
+	fmt.Println("v1:", v1)
+```
+
+使用 `name[key]` 来获取一个键的值。
+
+```go
+	v3 := m["k3"]
+	fmt.Println("v3:", v3)
 ```
 
 内建函数 `len` 可以返回一个 map 的键值对数量。
@@ -53,6 +63,13 @@ func main() {
 	fmt.Println("map:", m)
 ```
 
+要删除 map 中的*所有*键值对，使用内建函数 `clear`。
+
+```go
+	clear(m)
+	fmt.Println("map:", m)
+```
+
 当从一个 map 中取值时，还有可以选择是否接收的第二个返回值，该值表明了 map 中是否存在这个键。这可以用来消除 `键不存在` 和 `键的值为零值` 产生的歧义，例如 `0` 和 `""`。这里我们不需要值，所以用 _空白标识符(blank identifier)_ _ 将其忽略。
 
 ```go
@@ -65,6 +82,15 @@ func main() {
 ```go
 	n := map[string]int{"foo": 1, "bar": 2}
 	fmt.Println("map:", n)
+```
+
+你也可以通过下面的语法在一行代码中声明并初始化一个新的 map。
+
+```go
+	n2 := map[string]int{"foo": 1, "bar": 2}
+	if maps.Equal(n, n2) {
+		fmt.Println("n == n2")
+	}
 }
 ```
 
@@ -75,9 +101,12 @@ func main() {
 ```sh
 $ go run maps.go 
 map: map[k1:7 k2:13]
-v1:  7
+v1: 7
+v3: 0
 len: 2
 map: map[k1:7]
+map: map[]
 prs: false
-map: map[foo:1 bar:2]
+map: map[bar:2 foo:1]
+n == n2
 ```
