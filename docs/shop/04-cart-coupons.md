@@ -277,6 +277,20 @@ print(db.execute('SELECT sku_id, qty FROM carts').fetchall())
 # 预期：[(1, 3)] —— 一行，数量累加
 ```
 
+把数量改回 2（下一章按下单 2 件做验证）：
+
+```bash
+curl -s -b buyer.jar $B/cart -o cart.html
+T=$(csrf < cart.html)
+curl -s -b buyer.jar -o /dev/null -d "csrf_token=$T&sku_id=1&qty=2" $B/cart/update
+python3 -c "
+import sqlite3
+db = sqlite3.connect('shop.db')
+print(db.execute('SELECT sku_id, qty FROM carts').fetchall())
+"
+# 预期：[(1, 2)]
+```
+
 金额边界用单元测试验证：
 
 ```bash

@@ -265,7 +265,7 @@ go test ./internal/payment/ -v
 # 预期：TestCallbackIdempotent、TestCallbackRejectsBadSignatureAndAmountMismatch 全部 PASS
 ```
 
-再手工演练外部回调。下单后点支付拿到流水号，然后用 Python 算签名发回调：
+再手工演练外部回调。接续第 5 章：待支付订单 ON 还在（超时验证用的是另一笔订单）。点支付拿到流水号，然后用 Python 算签名发回调：
 
 ```bash
 B=http://127.0.0.1:8080

@@ -40,7 +40,7 @@ go-shop/
 └── static/                    # CSS / JS
 ```
 
-划分原则是**按业务域切包，每个包只碰自己域的表**。`user` 包管 `users`、`addresses`、`sessions` 三张表；`catalog` 管 `categories`、`products`、`skus`；`order` 管 `orders`、`order_items`。跨域协作通过函数调用完成，比如结账时 `order` 包调用 `cart.ListTx` 读购物车、`inventory.DecrementTx` 扣库存、`promotion.UseTx` 核销优惠券——这些函数都接受同一个 `*sql.Tx`，保证它们在同一个事务里执行（第 5 章细讲）。
+划分原则是**按业务域切包，每个包主要写自己域的表**。少数只读联表和校验会直接读其他域的表（比如评价包联查 SKU、支付回调查订单），但写入始终回到所属域的函数。`user` 包管 `users`、`addresses`、`sessions` 三张表；`catalog` 管 `categories`、`products`、`skus`；`order` 管 `orders`、`order_items`。跨域协作通过函数调用完成，比如结账时 `order` 包调用 `cart.ListTx` 读购物车、`inventory.DecrementTx` 扣库存、`promotion.UseTx` 核销优惠券——这些函数都接受同一个 `*sql.Tx`，保证它们在同一个事务里执行（第 5 章细讲）。
 
 每个域包内部再分两层：纯数据函数（`CreateUser`、`ListPublished`、`Checkout`）和 HTTP handler（`Register`、`ListPage`）。数据函数不依赖 `http`，可以直接写单元测试；handler 只做参数解析和重定向。`web` 包是唯一的组装点：它 import 所有域包，把 handler 挂到路由上。域包之间不互相 import handler，只 import 数据函数，这样依赖方向是单向的，不会出现循环引用。
 

@@ -232,11 +232,15 @@ func (h *Handler) setCommentStatus(w http.ResponseWriter, r *http.Request, statu
 B=http://127.0.0.1:8080
 csrf() { grep -o 'name="csrf_token" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//'; }
 
-# 管理员发货（订单 ID 为 1）
+# 管理员发货（订单 ID 从数据库读真实值）
+OID=$(python3 -c "
+import sqlite3
+db = sqlite3.connect('shop.db')
+print(db.execute('SELECT id FROM orders WHERE order_no=?', ('$ON',)).fetchone()[0])")
 curl -s -b admin.jar $B/admin/orders -o ao.html
 T=$(csrf < ao.html)
 curl -s -b admin.jar -o /dev/null -w "ship: %{http_code} -> %{redirect_url}\n" \
-  -d "csrf_token=$T&tracking_no=SF123456" $B/admin/orders/1/ship
+  -d "csrf_token=$T&tracking_no=SF123456" $B/admin/orders/$OID/ship
 # 预期：303 -> /admin/orders?notice=已发货
 
 # 用户确认收货（ON 为订单号）
@@ -271,9 +275,28 @@ curl -s -b buyer.jar -o /dev/null -w "dup: %{http_code} -> %{redirect_url}\n" \
 # 预期：303 -> /orders/$ON?err=这个订单对该商品已经评价过了
 ```
 
-再验证退款全流程（对另一笔已支付订单）：
+再验证退款全流程：先新下一笔订单并支付（用模拟渠道的确认按钮，效果与上一章的签名回调相同），再走退款：
 
 ```bash
+# 下单 1 件并支付，得到已支付订单 ON2
+curl -s -b buyer.jar $B/products/1 -o detail.html
+T=$(csrf < detail.html)
+curl -s -b buyer.jar -o /dev/null -d "csrf_token=$T&sku_id=1&qty=1" $B/cart/add
+curl -s -b buyer.jar $B/checkout -o c.html
+T=$(csrf < c.html)
+LOC2=$(curl -s -b buyer.jar -o /dev/null -w "%{redirect_url}" \
+-d "csrf_token=$T&receiver=张三&phone=13800000000&detail=测试地址1号" $B/orders)
+ON2=$(echo "$LOC2" | sed 's|.*/orders/||; s|?.*||')
+curl -s -b buyer.jar "$B/orders/$ON2" -o o.html
+T=$(csrf < o.html)
+LOC3=$(curl -s -b buyer.jar -o /dev/null -w "%{redirect_url}" -d "csrf_token=$T" $B/orders/$ON2/pay)
+TN2=$(echo "$LOC3" | sed 's/.*pay=//')
+curl -s -b buyer.jar "$B/orders/$ON2" -o o.html
+T=$(csrf < o.html)
+curl -s -b buyer.jar -o /dev/null -w "pay: %{http_code} -> %{redirect_url}\n" \
+-d "csrf_token=$T&provider_trade_no=$TN2" $B/payment/mock/confirm
+# 预期：303 -> /orders/$ON2?notice=支付成功
+
 # 用户申请退款
 curl -s -b buyer.jar "$B/orders/$ON2" -o o.html
 T=$(csrf < o.html)
@@ -281,17 +304,21 @@ curl -s -b buyer.jar -o /dev/null -w "refund req: %{http_code} -> %{redirect_url
   -d "csrf_token=$T&reason=不想要了" $B/orders/$ON2/refund
 # 预期：303 -> /orders/$ON2?notice=退款申请已提交，等待管理员审核
 
-# 管理员审核通过（订单 ID 为 2）
+# 管理员审核通过（订单 ID 从数据库读真实值）
+OID2=$(python3 -c "
+import sqlite3
+db = sqlite3.connect('shop.db')
+print(db.execute('SELECT id FROM orders WHERE order_no=?', ('$ON2',)).fetchone()[0])")
 curl -s -b admin.jar "$B/admin/orders?status=refunding" -o ao.html
 T=$(csrf < ao.html)
 curl -s -b admin.jar -o /dev/null -w "refund approve: %{http_code} -> %{redirect_url}\n" \
-  -d "csrf_token=$T" $B/admin/orders/2/refund-approve
+  -d "csrf_token=$T" $B/admin/orders/$OID2/refund-approve
 # 预期：303 -> /admin/orders?notice=退款已完成，库存已恢复
 
 python3 -c "
 import sqlite3
 db = sqlite3.connect('shop.db')
-print(db.execute('SELECT status FROM orders WHERE id=2').fetchall())
+print(db.execute('SELECT status FROM orders WHERE order_no=?', ('$ON2',)).fetchall())
 print('stock:', db.execute('SELECT stock FROM skus').fetchone())
 print('refunds:', db.execute('SELECT amount_cents, status FROM refunds').fetchall())
 "

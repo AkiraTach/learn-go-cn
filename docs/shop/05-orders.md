@@ -308,6 +308,7 @@ T=$(csrf < c.html)
 LOC=$(curl -s -b buyer.jar -o /dev/null -w "%{redirect_url}" \
   -d "csrf_token=$T&receiver=张三&phone=13800000000&detail=测试地址1号&coupon_code=WELCOME20" $B/orders)
 echo "$LOC"
+ON=$(echo "$LOC" | sed 's|.*/orders/||; s|?.*||')
 # 预期：/orders/20261218XXXXXXXX?notice=下单成功，请在30分钟内支付
 
 python3 -c "
@@ -322,24 +323,33 @@ print('cart rows:', db.execute('SELECT COUNT(*) FROM carts').fetchone())
 # 库存从 10 变 8；优惠券 used_stock=1；购物车已清空
 ```
 
-验证超时取消：把订单过期时间改到过去，等一分钟看扫描结果：
+验证超时取消：再下一笔单独的订单专门做超时验证（上一笔待支付订单留给下一章支付），把它的过期时间改到过去，等一分钟看扫描结果：
 
 ```bash
+curl -s -b buyer.jar $B/products/1 -o detail.html
+T=$(csrf < detail.html)
+curl -s -b buyer.jar -o /dev/null -d "csrf_token=$T&sku_id=1&qty=1" $B/cart/add
+curl -s -b buyer.jar $B/checkout -o c.html
+T=$(csrf < c.html)
+LOC2=$(curl -s -b buyer.jar -o /dev/null -w "%{redirect_url}" \
+-d "csrf_token=$T&receiver=张三&phone=13800000000&detail=测试地址1号" $B/orders)
+ON2=$(echo "$LOC2" | sed 's|.*/orders/||; s|?.*||')
 python3 -c "
 import sqlite3, time
 db = sqlite3.connect('shop.db')
-db.execute('UPDATE orders SET expires_at=?', (int(time.time()) - 60,))
+db.execute('UPDATE orders SET expires_at=? WHERE order_no=?', (int(time.time()) - 60, '$ON2'))
 db.commit()
 "
 sleep 65
 python3 -c "
 import sqlite3
 db = sqlite3.connect('shop.db')
-print(db.execute('SELECT status FROM orders').fetchall())
+print(db.execute('SELECT order_no, status FROM orders ORDER BY id').fetchall())
 print('stock:', db.execute('SELECT stock FROM skus').fetchall())
 print('coupon used:', db.execute('SELECT used_stock FROM coupons').fetchall())
 "
-# 预期：status=cancelled，库存回到 10，优惠券 used_stock 回到 0；
+# 预期：第二笔订单 status=cancelled，第一笔仍 pending_payment；
+# 库存回到 8（第一笔占 2 件），优惠券 used_stock 仍为 1；
 # 服务日志出现 msg="cancelled expired orders" count=1
 ```
 
