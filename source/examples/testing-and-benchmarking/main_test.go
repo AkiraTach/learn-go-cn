@@ -1,9 +1,8 @@
-// 想要写出好的 Go 程序，单元测试是很重要的一部分。
-// `testing` 包为提供了编写单元测试所需的工具，写好单元测试后，我们可以通过 `go test` 命令运行测试。
-
 // 为方便演示，例子的代码位于 `main` 包，实际上，单元测试的代码可以位于任何包下。
 // 测试代码通常与需要被测试的代码位于同一个包下。
 
+// 为方便演示，例子的代码位于 `main` 包，实际上，单元测试的代码可以位于任何包下。
+// 测试代码通常与需要被测试的代码位于同一个包下。
 package main
 
 import (
@@ -46,7 +45,7 @@ func TestIntMinTableDriven(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		// t.Run 可以运行一个 "subtests" 子测试，一个子测试对应表中一行数据。
+		// `t.Run` 可以运行 "subtests" 子测试，一个子测试对应表中一行数据。
 		// 运行 `go test -v` 时，他们会分开显示。
 		testname := fmt.Sprintf("%d,%d", tt.a, tt.b)
 		t.Run(testname, func(t *testing.T) {
@@ -58,12 +57,12 @@ func TestIntMinTableDriven(t *testing.T) {
 	}
 }
 
-// 基准测试通常在"_test.go"文件中，并以 `Benchmark` 开头命名。
-// `testing` 运行器多次执行每个基准测试函数，并在每次运行时增加 `b.N`，
-// 直到它收集到精确的测量值。
+// 基准测试通常在 `_test.go` 文件中，并以 `Benchmark` 开头命名。
+// 基准测试运行所需但不应被测量的代码，放在这个循环之前。
 func BenchmarkIntMin(b *testing.B) {
-	// 通常，基准测试运行一个函数，我们在一个 `b.N` 次的循环内进行基准测试。
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
+		// 基准测试运行器会自动多次执行这个循环体，
+		// 以确定单次迭代运行时间的合理估计值。
 		IntMin(1, 2)
 	}
 }

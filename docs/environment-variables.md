@@ -54,6 +54,7 @@ TERM_PROGRAM
 PATH
 SHELL
 ...
+FOO
 ```
 
 如果我们在运行前设置了 `BAR` 的值，那么运行程序将会获取到这个值。

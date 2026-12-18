@@ -56,6 +56,7 @@ defer 删除该文件。尽管操作系统会自动在某个时间清理临时�
 
 ```go
 	dname, err := os.MkdirTemp("", "sampledir")
+	check(err)
 	fmt.Println("Temp dir name:", dname)
 ```
 

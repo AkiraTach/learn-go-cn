@@ -6,6 +6,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"path/filepath"
 )
 
 func check(e error) {
@@ -18,11 +19,13 @@ func main() {
 
 	// 开始！这里展示了如何写入一个字符串（或者只是一些字节）到一个文件。
 	d1 := []byte("hello\ngo\n")
-	err := os.WriteFile("/tmp/dat1", d1, 0644)
+	path1 := filepath.Join(os.TempDir(), "dat1")
+	err := os.WriteFile(path1, d1, 0644)
 	check(err)
 
 	// 对于更细粒度的写入，先打开一个文件。
-	f, err := os.Create("/tmp/dat2")
+	path2 := filepath.Join(os.TempDir(), "dat2")
+	f, err := os.Create(path2)
 	check(err)
 
 	// 打开文件后，一个习惯性的操作是：立即使用 defer 调用文件的 `Close`。

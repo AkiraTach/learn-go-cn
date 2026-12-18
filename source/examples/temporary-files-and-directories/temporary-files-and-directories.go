@@ -41,6 +41,7 @@ func main() {
 	// `os.MkdirTemp` 的参数与 `CreateTemp` 相同，
 	// 但是它返回的是一个 *目录名* ，而不是一个打开的文件。
 	dname, err := os.MkdirTemp("", "sampledir")
+	check(err)
 	fmt.Println("Temp dir name:", dname)
 
 	defer os.RemoveAll(dname)

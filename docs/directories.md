@@ -9,6 +9,7 @@ package main
 ```go
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 )
@@ -107,22 +108,23 @@ func main() {
 	check(err)
 ```
 
-当然，我们也可以遍历一个目录及其所有子目录。`Walk` 接受一个路径和回调函数，用于处理访问到的每个目录和文件。
+当然，我们也可以*递归地*遍历一个目录及其所有子目录。`WalkDir` 接受一个回调函数，用于处理访问到的每个文件或目录。
 
 ```go
 	fmt.Println("Visiting subdir")
-	err = filepath.Walk("subdir", visit)
+	err = filepath.WalkDir("subdir", visit)
+	check(err)
 }
 ```
 
 `filepath.Walk` 遍历访问到每一个目录和文件后，都会调用 `visit`。
 
 ```go
-func visit(p string, info os.FileInfo, err error) error {
+func visit(path string, d fs.DirEntry, err error) error {
 	if err != nil {
 		return err
 	}
-	fmt.Println(" ", p, info.IsDir())
+	fmt.Println(" ", path, d.IsDir())
 	return nil
 }
 ```

@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 )
 ```
 
@@ -32,7 +33,8 @@ func main() {
 最基本的文件读取任务或许就是将文件内容读取到内存中。
 
 ```go
-	dat, err := os.ReadFile("/tmp/dat")
+	path := filepath.Join(os.TempDir(), "dat")
+	dat, err := os.ReadFile(path)
 	check(err)
 	fmt.Print(string(dat))
 ```
@@ -40,7 +42,7 @@ func main() {
 您通常会希望对文件的读取方式和内容进行更多控制。对于这个任务，首先使用 `Open` 打开一个文件，以获取一个 `os.File` 值。
 
 ```go
-	f, err := os.Open("/tmp/dat")
+	f, err := os.Open(path)
 	check(err)
 ```
 
@@ -56,7 +58,7 @@ func main() {
 你也可以 `Seek` 到一个文件中已知的位置，并从这个位置开始读取。
 
 ```go
-	o2, err := f.Seek(6, 0)
+	o2, err := f.Seek(6, io.SeekStart)
 	check(err)
 	b2 := make([]byte, 2)
 	n2, err := f.Read(b2)
@@ -65,10 +67,24 @@ func main() {
 	fmt.Printf("%v\n", string(b2[:n2]))
 ```
 
+其他的定位方式是相对于当前游标位置，
+
+```go
+	_, err = f.Seek(2, io.SeekCurrent)
+	check(err)
+```
+
+以及相对于文件末尾。
+
+```go
+	_, err = f.Seek(-4, io.SeekEnd)
+	check(err)
+```
+
 例如，`io` 包提供了一个更健壮的实现 `ReadAtLeast`，用于读取上面那种文件。
 
 ```go
-	o3, err := f.Seek(6, 0)
+	o3, err := f.Seek(6, io.SeekStart)
 	check(err)
 	b3 := make([]byte, 2)
 	n3, err := io.ReadAtLeast(f, b3, 2)
@@ -76,10 +92,10 @@ func main() {
 	fmt.Printf("%d bytes @ %d: %s\n", n3, o3, string(b3))
 ```
 
-没有内建的倒带，但是 `Seek(0, 0)` 实现了这一功能。
+没有内建的倒带，但是 `Seek(0, io.SeekStart)` 实现了这一功能。
 
 ```go
-	_, err = f.Seek(0, 0)
+	_, err = f.Seek(0, io.SeekStart)
 	check(err)
 ```
 
