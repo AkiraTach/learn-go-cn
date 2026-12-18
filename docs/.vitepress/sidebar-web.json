@@ -1,0 +1,62 @@
+[
+  {
+    "text": "环境准备：安装 Go 与开发工具",
+    "link": "/web/environment"
+  },
+  {
+    "text": "项目结构与模块布局",
+    "link": "/web/project-layout"
+  },
+  {
+    "text": "测试与模糊测试",
+    "link": "/web/testing-fuzzing"
+  },
+  {
+    "text": "net/http：编写第一个 Web 服务",
+    "link": "/web/net-http"
+  },
+  {
+    "text": "Go 1.22 路由增强：方法与路径参数",
+    "link": "/web/routing"
+  },
+  {
+    "text": "html/template：模板与自动转义",
+    "link": "/web/templates"
+  },
+  {
+    "text": "实战：编写 Wiki 应用（官方教程）",
+    "link": "/web/wiki-app"
+  },
+  {
+    "text": "中间件、表单与静态文件",
+    "link": "/web/middleware"
+  },
+  {
+    "text": "数据库访问：database/sql",
+    "link": "/web/database-sql"
+  },
+  {
+    "text": "PostgreSQL 实战",
+    "link": "/web/postgresql"
+  },
+  {
+    "text": "结构化日志：log/slog",
+    "link": "/web/slog"
+  },
+  {
+    "text": "安全最佳实践",
+    "link": "/web/security"
+  },
+  {
+    "text": "Effective Go 与代码风格",
+    "link": "/web/effective-go"
+  },
+  {
+    "text": "构建、部署与优雅关闭",
+    "link": "/web/deployment"
+  },
+  {
+    "text": "综合实战：待办事项（Todo）Web 应用",
+    "link": "/web/todo-app"
+  }
+]
