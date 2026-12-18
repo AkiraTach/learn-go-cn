@@ -21,7 +21,7 @@ func main() {
 向服务端发送一个 HTTP GET 请求。`http.Get` 是创建 `http.Client` 对象并调用其 `Get` 方法的快捷方式。它使用了 `http.DefaultClient` 对象及其默认设置。
 
 ```go
-	resp, err := http.Get("http://gobyexample.com")
+	resp, err := http.Get("https://gobyexample.com")
 	if err != nil {
 		panic(err)
 	}

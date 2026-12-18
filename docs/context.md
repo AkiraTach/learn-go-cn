@@ -63,7 +63,7 @@ func main() {
 后台运行服务器。
 
 ```sh
-$ go run context-in-http-servers.go &
+$ go run context.go &
 ```
 
 模拟客户端发出 `/hello` 请求，在服务端开始处理后，按下 Ctrl+C 以发出取消信号。

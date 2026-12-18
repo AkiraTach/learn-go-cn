@@ -1,6 +1,6 @@
 # 生成进程
 
-有时，我们的 Go 程序需要生成其他的、非 Go 的进程。
+有时，我们的 Go 程序需要生成其他进程。
 
 ```go
 package main
@@ -8,6 +8,7 @@ package main
 
 ```go
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os/exec"
@@ -33,6 +34,22 @@ func main() {
 	}
 	fmt.Println("> date")
 	fmt.Println(string(dateOut))
+```
+
+`Output` 和 `Command` 的其他方法，在命令执行出问题时（比如路径错误）会返回 `*exec.Error`；如果命令运行了但以非零返回码退出，则返回 `*exec.ExitError`。
+
+```go
+	_, err = exec.Command("date", "-x").Output()
+	if err != nil {
+		if e, ok := errors.AsType[*exec.Error](err); ok {
+			fmt.Println("failed executing:", e)
+		} else if e, ok := errors.AsType[*exec.ExitError](err); ok {
+			exitCode := e.ExitCode()
+			fmt.Println("command exit rc =", exitCode)
+		} else {
+			panic(err)
+		}
+	}
 ```
 
 下面我们将看看一个稍复杂的例子，我们将从外部进程的 `stdin` 输入数据并从 `stdout` 收集结果。
@@ -80,10 +97,13 @@ func main() {
 ```sh
 $ go run spawning-processes.go 
 > date
-Wed Oct 10 09:53:11 PDT 2012
+Thu 05 May 2022 10:10:12 PM PDT
 ```
 
+`date` 没有 `-x` 标志，所以它会以错误消息和非零返回码退出。
+
 ```sh
+command exit rc = 1
 > grep hello
 hello grep
 ```

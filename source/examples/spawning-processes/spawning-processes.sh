@@ -1,8 +1,10 @@
 # 生成的程序返回的输出，和我们直接通过命令行运行这些程序的输出是相同的。
 $ go run spawning-processes.go 
 > date
-Wed Oct 10 09:53:11 PDT 2012
+Thu 05 May 2022 10:10:12 PM PDT
 
+# `date` 没有 `-x` 标志，所以它会以错误消息和非零返回码退出。
+command exit rc = 1
 > grep hello
 hello grep
 

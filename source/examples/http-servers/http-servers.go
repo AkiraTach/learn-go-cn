@@ -1,5 +1,4 @@
 // 使用 `net/http` 包，我们可以轻松实现一个简单的 HTTP 服务器。
-
 package main
 
 import (
