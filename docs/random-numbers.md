@@ -1,6 +1,6 @@
 # 随机数
 
-Go 的 `math/rand` 包提供了[伪随机数](http://en.wikipedia.org/wiki/Pseudorandom_number_generator)生成器。
+Go 的 `math/rand/v2` 包提供了[伪随机数](https://en.wikipedia.org/wiki/Pseudorandom_number_generator)生成器。
 
 ```go
 package main
@@ -9,8 +9,7 @@ package main
 ```go
 import (
 	"fmt"
-	"math/rand"
-	"time"
+	"math/rand/v2"
 )
 ```
 
@@ -18,11 +17,11 @@ import (
 func main() {
 ```
 
-例如，`rand.Intn` 返回一个随机的整数 n，且 `0 <= n < 100`。
+例如，`rand.IntN` 返回一个随机的整数 n，且 `0 <= n < 100`。
 
 ```go
-	fmt.Print(rand.Intn(100), ",")
-	fmt.Print(rand.Intn(100))
+	fmt.Print(rand.IntN(100), ",")
+	fmt.Print(rand.IntN(100))
 	fmt.Println()
 ```
 
@@ -40,46 +39,36 @@ func main() {
 	fmt.Println()
 ```
 
-默认情况下，给定的种子是确定的，每次都会产生相同的随机数数字序列。要产生不同的数字序列，需要给定一个不同的种子。注意，对于想要加密的随机数，使用此方法并不安全，应该使用 `crypto/rand`。
+如果你想使用一个已知的种子，可以创建一个新的`rand.Source` 并把它传给 `New` 构造函数。`NewPCG` 创建一个新的[PCG](https://en.wikipedia.org/wiki/Permuted_congruential_generator)源，它需要一个由两个 `uint64` 数字组成的种子。
 
 ```go
-	s1 := rand.NewSource(time.Now().UnixNano())
-	r1 := rand.New(s1)
-```
-
-调用上面返回的 `rand.Rand`，就像调用 `rand` 包中函数一样。
-
-```go
-	fmt.Print(r1.Intn(100), ",")
-	fmt.Print(r1.Intn(100))
-	fmt.Println()
-```
-
-如果使用相同种子生成的随机数生成器，会生成相同的随机数序列。
-
-```go
-	s2 := rand.NewSource(42)
+	s2 := rand.NewPCG(42, 1024)
 	r2 := rand.New(s2)
-	fmt.Print(r2.Intn(100), ",")
-	fmt.Print(r2.Intn(100))
+	fmt.Print(r2.IntN(100), ",")
+	fmt.Print(r2.IntN(100))
 	fmt.Println()
-	s3 := rand.NewSource(42)
+```
+
+```go
+	s3 := rand.NewPCG(42, 1024)
 	r3 := rand.New(s3)
-	fmt.Print(r3.Intn(100), ",")
-	fmt.Print(r3.Intn(100))
+	fmt.Print(r3.IntN(100), ",")
+	fmt.Print(r3.IntN(100))
+	fmt.Println()
 }
 ```
 
 ## 运行
 
+你运行这个示例时，生成的某些数字可能会有所不同。
+
 ```sh
 $ go run random-numbers.go
-81,87
-0.6645600532184904
-7.123187485356329,8.434115364335547
-0,28
-5,87
-5,87
+68,56
+0.8090228139659177
+5.840125017402497,6.937056298890035
+94,49
+94,49
 ```
 
-有关 Go 提供的其他随机数的信息，请参阅 [`math/rand`](http://golang.org/pkg/math/rand/) 包文档。
+有关 Go 提供的其他随机数的信息，请参阅 [`math/rand/v2`](https://pkg.go.dev/math/rand/v2) 包文档。
