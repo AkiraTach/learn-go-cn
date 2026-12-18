@@ -59,3 +59,8 @@ sha256 this string
 你可以使用和上面相似的方式来计算其他形式的散列值。例如，计算 SHA512 散列，引入 `crypto/sha512` 并使用 `sha512.New()` 方法。
 
 注意，如果你需要密码学上的安全散列，你需要仔细的研究一下[加密散列函数](https://en.wikipedia.org/wiki/Cryptographic_hash_function)。
+
+## 进阶
+
+- [商城实战：支付回调](/shop/06-payment)：HMAC-SHA256 验签的完整流程
+- [Web 实战：安全最佳实践](/web/security)：哈希在 Web 安全中的位置

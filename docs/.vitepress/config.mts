@@ -1,24 +1,35 @@
 import { defineConfig } from 'vitepress'
 import sidebar from './sidebar.json'
+import sidebarWeb from './sidebar-web.json'
+import sidebarShop from './sidebar-shop.json'
+import sidebarReading from './sidebar-reading.json'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'Go by Example 中文版',
-  description: '通过带注释的示例程序学习 Go 语言',
-  base: '/gobyexample-cn-vitepress/',
+  title: 'Go 学习之路',
+  description: '从带注释的示例到真实项目，一条完整的 Go 学习路径',
+  base: '/learn-go-cn/',
 
   sitemap: {
-    hostname: 'https://akiratach.github.io/gobyexample-cn-vitepress/',
+    hostname: 'https://akiratach.github.io/learn-go-cn/',
   },
 
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
       { text: '示例', link: '/hello-world' },
+      { text: 'Web 实战', link: '/web/environment' },
+      { text: '商城实战', link: '/shop/01-skeleton' },
+      { text: '经典译文', link: '/reading/hundred-year-language' },
       { text: '英文原站', link: 'https://gobyexample.com/' },
     ],
 
-    sidebar,
+    sidebar: {
+      '/web/': [{ text: 'Web 开发实战', items: sidebarWeb }],
+      '/shop/': [{ text: '实战项目：从零写一个商城', items: sidebarShop }],
+      '/reading/': [{ text: '经典译文', items: sidebarReading }],
+      '/': sidebar,
+    },
 
     search: {
       provider: 'local',
@@ -42,18 +53,18 @@ export default defineConfig({
 
     editLink: {
       pattern:
-        'https://github.com/AkiraTach/gobyexample-cn-vitepress/edit/main/docs/:path',
+        'https://github.com/AkiraTach/learn-go-cn/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页',
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/AkiraTach/gobyexample-cn-vitepress' },
+      { icon: 'github', link: 'https://github.com/AkiraTach/learn-go-cn' },
     ],
 
     footer: {
       message:
-        '内容基于 <a href="https://gobyexample.com/">Go by Example</a>（Mark McGrath）及 <a href="https://github.com/gobyexample-cn/gobyexample">gobyexample-cn</a> 中文翻译，采用 CC BY-NC-SA 3.0 许可。',
-      copyright: '本站为 VitePress 重排版，与原作者无隶属关系。',
+        '示例部分基于 <a href="https://gobyexample.com/">Go by Example</a>（Mark McGrath）及 <a href="https://github.com/gobyexample-cn/gobyexample">gobyexample-cn</a> 中文翻译，采用 CC BY-NC-SA 3.0 许可；Web 实战与商城实战为本站原创；经典译文版权归原作者所有。',
+      copyright: 'Go 学习之路 · 与 Go by Example 原作者无隶属关系。',
     },
   },
 })

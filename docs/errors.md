@@ -113,3 +113,8 @@ can't work with it
 ```
 
 到 Go 官方博客去看这篇[很棒的文章](http://blog.golang.org/2011/07/error-handling-and-go.html)，以获取更多关于错误处理的信息。
+
+## 进阶
+
+- [Web 实战：database/sql](/web/database-sql)：数据库错误的传播与处理
+- [商城实战：支付回调](/shop/06-payment)：幂等处理中的错误分类

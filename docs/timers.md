@@ -60,3 +60,7 @@ $ go run timers.go
 Timer 1 fired
 Timer 2 stopped
 ```
+
+## 进阶
+
+- [商城实战：下单与订单状态机](/shop/05-orders)：30 分钟未支付自动取消的定时任务

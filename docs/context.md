@@ -75,3 +75,8 @@ server: hello handler started
 server: context canceled
 server: hello handler ended
 ```
+
+## 进阶
+
+- [Web 实战：中间件、表单与静态文件](/web/middleware)：用 Context 在中间件间传递请求数据
+- [商城实战：用户与会话](/shop/02-users-sessions)：会话中间件的真实实现

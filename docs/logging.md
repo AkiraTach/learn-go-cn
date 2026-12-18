@@ -114,3 +114,8 @@ from buflog:buf:2023/08/22 10:45:16 hello
 	"level":"INFO","msg":"hello again",
 	"key":"val","age":25}
 ```
+
+## 进阶
+
+- [Web 实战：结构化日志 slog](/web/slog)：生产级结构化日志
+- [商城实战：管理后台与审计日志](/shop/08-admin-audit)：审计日志的真实设计

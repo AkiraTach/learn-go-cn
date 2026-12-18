@@ -61,3 +61,7 @@ Response status: 200 OK
     <meta charset="utf-8">
     <title>Go by Example</title>
 ```
+
+## 进阶
+
+- [Web 实战：net/http 第一个 Web 服务](/web/net-http)：请求与响应的完整图景

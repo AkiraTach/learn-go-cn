@@ -2,31 +2,36 @@
 layout: home
 
 hero:
-  name: Go by Example
-  text: 中文版
-  tagline: 通过带注释的示例程序学习 Go 语言
+  name: Go 学习之路
+  text: 从示例到真实项目
+  tagline: 85 个带注释的示例、Web 开发实战、一个能真实卖货的商城、五篇经典译文
   actions:
     - theme: brand
       text: 开始学习
       link: /hello-world
     - theme: alt
-      text: 英文原站
-      link: https://gobyexample.com/
+      text: Web 实战
+      link: /web/environment
+    - theme: alt
+      text: 商城实战
+      link: /shop/01-skeleton
 
 features:
   - title: 带注释的示例
-    details: 每个主题都是一个可运行的 Go 程序，代码旁配有逐段中文讲解，读代码即是学语言。
-  - title: 循序渐进
-    details: 从 Hello World 到协程、通道、上下文与进程管理，共 85 个示例，按主题顺序排列。
-  - title: 附带运行结果
-    details: 每个示例都附有终端运行命令与实际输出，方便对照验证。
+    details: 85 个可运行的 Go 程序，代码旁配逐段中文讲解，读代码即是学语言。
+  - title: Web 开发实战
+    details: net/http、路由、模板、中间件、数据库与部署，用标准库写出生产级 Web 服务。
+  - title: 真实项目
+    details: 从零写一个能卖货的商城：会话、库存、订单状态机、支付回调、部署，全部实跑验证。
+  - title: 经典译文
+    details: Paul Graham、Rob Pike、Ken Thompson 等五篇经典文章的全文翻译，学完技术读思想。
 ---
 
-[Go by Example](https://gobyexample.com/) 是 Mark McGrath 创建的 Go 语言入门教程，通过一系列带注释的示例程序介绍 Go 的核心概念。本站是其社区中文翻译 [gobyexample-cn](https://github.com/gobyexample-cn/gobyexample) 的 VitePress 重排版，内容采用 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 许可。
-
-从 [Hello World](/hello-world) 开始，按侧边栏顺序逐个阅读即可。
-
 ## 学习路径
+
+四个阶段，从语言到项目再到思想：
+
+### 第一阶段：示例学语言
 
 85 个示例按学习顺序分为八类：
 
@@ -38,3 +43,19 @@ features:
 6. **[时间、数值与编码](/time)**（8 个）：时间处理、随机数、URL 解析、哈希与 Base64
 7. **[文件、测试与命令行](/reading-files)**（13 个）：文件读写、Embed、测试、命令行参数、日志
 8. **[网络与进程](/http-clients)**（8 个）：HTTP、TCP、Context、进程管理、信号
+
+### 第二阶段：[Web 开发实战](/web/environment)
+
+15 章：环境准备、项目布局、测试与模糊测试、net/http、Go 1.22 路由、模板、Wiki 实战、中间件、database/sql、PostgreSQL、slog、安全、Effective Go、部署、Todo 综合实战。
+
+### 第三阶段：[实战项目：从零写一个商城](/shop/01-skeleton)
+
+11 章：项目骨架、用户与会话、商品与库存、购物车与优惠券、订单状态机、支付回调、发货与评价、管理后台、限流与安全、部署、迁移到 PostgreSQL。代码全部来自一个真实运行的商城。
+
+### 第四阶段：[经典译文](/reading/hundred-year-language)
+
+五篇全文翻译：[百年后的编程语言](/reading/hundred-year-language)（Paul Graham）、[少即是指数级的多](/reading/less-is-exponentially-more)（Rob Pike）、[SQLite 是如何测试的](/reading/how-sqlite-is-tested)（D. Richard Hipp）、[我们的软件依赖问题](/reading/our-software-dependency-problem)（Russ Cox）、[对信任的信任的反思](/reading/trusting-trust)（Ken Thompson）。
+
+## 关于本站
+
+示例部分基于 [Go by Example](https://gobyexample.com/)（Mark McGrath）及其社区中文翻译 [gobyexample-cn](https://github.com/gobyexample-cn/gobyexample)，采用 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 许可；其中 4 个示例（枚举、迭代器遍历、自定义错误、TCP 服务端）由本站据英文原站补译。Web 实战与商城实战为本站原创内容；经典译文版权归原作者所有，译文仅供非商业阅读。

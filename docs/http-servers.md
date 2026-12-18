@@ -73,3 +73,9 @@ $ go run http-servers.go &
 $ curl localhost:8090/hello
 hello
 ```
+
+## 进阶
+
+- [Web 实战：net/http 第一个 Web 服务](/web/net-http)：处理函数、JSON 响应与生产级超时
+- [Web 实战：Go 1.22 路由增强](/web/routing)：方法路由与路径参数
+- [商城实战：项目骨架](/shop/01-skeleton)：真实商城的服务装配

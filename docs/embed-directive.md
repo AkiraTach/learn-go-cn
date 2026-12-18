@@ -78,3 +78,8 @@ hello go
 123
 456
 ```
+
+## 进阶
+
+- [商城实战：项目骨架](/shop/01-skeleton)：模板、静态文件与建表 SQL 全部 embed 进单二进制
+- [Web 实战：项目结构与模块布局](/web/project-layout)：embed 在项目布局中的位置

@@ -168,3 +168,8 @@ apple
 ```
 
 至此，我们已经学习了基本的 Go JSON 知识，如果想要获取更多的信息，请查阅 [JSON and Go](http://blog.golang.org/2011/01/json-and-go.html) 博文和 [JSON package docs](http://golang.org/pkg/encoding/json/)。
+
+## 进阶
+
+- [Web 实战：net/http 第一个 Web 服务](/web/net-http)：JSON 响应的完整处理
+- [Web 实战：PostgreSQL 实战](/web/postgresql)：jsonb 类型的查询与索引

@@ -1,1 +1,18 @@
-{"description":"Go by Example 中文版 — VitePress 重排版","devDependencies":{"vitepress":"^1.6.4"},"name":"gobyexample-cn-vitepress","private":true,"scripts":{"convert":"node scripts/convert.mjs","docs:build":"vitepress build docs","docs:dev":"vitepress dev docs","docs:preview":"vitepress preview docs"},"type":"module","version":"1.0.0"}
+{
+  "description": "Go 学习之路 — 从示例到真实项目的 Go 学习站",
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  },
+  "name": "learn-go-cn",
+  "private": true,
+  "scripts": {
+    "convert": "node scripts/convert.mjs",
+    "docs:build": "vitepress build docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:preview": "vitepress preview docs",
+    "convert:web": "node scripts/convert-web.mjs",
+    "convert:reading": "node scripts/convert-reading.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
