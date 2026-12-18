@@ -6,6 +6,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 )
 
 // 假设我们想要创建一个文件、然后写入数据、最后在程序结束时关闭该文件。
@@ -15,7 +16,8 @@ func main() {
 	// 在 `createFile` 后立即得到一个文件对象，
 	// 我们使用 defer 通过 `closeFile` 来关闭这个文件。
 	// 这会在封闭函数（`main`）结束时执行，即 `writeFile` 完成以后。
-	f := createFile("/tmp/defer.txt")
+	path := filepath.Join(os.TempDir(), "defer.txt")
+	f := createFile(path)
 	defer closeFile(f)
 	writeFile(f)
 }
@@ -32,7 +34,6 @@ func createFile(p string) *os.File {
 func writeFile(f *os.File) {
 	fmt.Println("writing")
 	fmt.Fprintln(f, "data")
-
 }
 
 func closeFile(f *os.File) {
@@ -41,7 +42,6 @@ func closeFile(f *os.File) {
 	// 关闭文件时，进行错误检查是非常重要的，
 	// 即使在 defer 函数中也是如此。
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error: %v\n", err)
-		os.Exit(1)
+		panic(err)
 	}
 }

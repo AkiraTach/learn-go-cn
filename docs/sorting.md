@@ -9,7 +9,7 @@ package main
 ```go
 import (
 	"fmt"
-	"sort"
+	"slices"
 )
 ```
 
@@ -21,7 +21,7 @@ func main() {
 
 ```go
 	strs := []string{"c", "a", "b"}
-	sort.Strings(strs)
+	slices.Sort(strs)
 	fmt.Println("Strings:", strs)
 ```
 
@@ -29,21 +29,19 @@ func main() {
 
 ```go
 	ints := []int{7, 2, 4}
-	sort.Ints(ints)
+	slices.Sort(ints)
 	fmt.Println("Ints:   ", ints)
 ```
 
 我们也可以使用 `sort` 来检查一个切片是否为有序的。
 
 ```go
-	s := sort.IntsAreSorted(ints)
+	s := slices.IsSorted(ints)
 	fmt.Println("Sorted: ", s)
 }
 ```
 
 ## 运行
-
-运行程序，打印排序好的字符串和整型切片，以及数组是否有序的检查结果：`true`。
 
 ```sh
 $ go run sorting.go

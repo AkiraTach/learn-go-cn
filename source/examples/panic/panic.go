@@ -4,7 +4,10 @@
 
 package main
 
-import "os"
+import (
+	"os"
+	"path/filepath"
+)
 
 func main() {
 
@@ -14,7 +17,8 @@ func main() {
 
 	// panic 的一种常见用法是：当函数返回我们不知道如何处理（或不想处理）的错误值时，中止操作。
 	// 如果创建新文件时遇到意外错误该如何处理？这里有一个很好的 `panic` 示例。
-	_, err := os.Create("/tmp/file")
+	path := filepath.Join(os.TempDir(), "file")
+	_, err := os.Create(path)
 	if err != nil {
 		panic(err)
 	}

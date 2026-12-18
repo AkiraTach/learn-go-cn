@@ -53,6 +53,7 @@ func main() {
 ## 运行
 
 ```sh
+$ go run recover.go
 Recovered. Error:
  a problem
 ```
