@@ -185,7 +185,38 @@ for (const entry of entries) {
   writeFileSync(join(docsDir, entry.slug + '.md'), page)
 }
 
-const sidebar = entries.map((e) => ({ text: e.title, link: '/' + e.slug }))
+// Sidebar categories follow the upstream learning order; each category starts
+// at the slug named here and runs until the next category starts.
+const categories = [
+  { text: '基础语法', from: 'hello-world' },
+  { text: '类型、接口与错误', from: 'strings-and-runes' },
+  { text: '并发编程', from: 'goroutines' },
+  { text: '排序与异常恢复', from: 'sorting' },
+  { text: '字符串与数据格式', from: 'string-functions' },
+  { text: '时间、数值与编码', from: 'time' },
+  { text: '文件、测试与命令行', from: 'reading-files' },
+  { text: '网络与进程', from: 'http-clients' },
+]
+
+const sidebar = []
+let currentGroup = null
+for (const entry of entries) {
+  const cat = categories.find((c) => c.from === entry.slug)
+  if (cat) {
+    currentGroup = { text: cat.text, items: [] }
+    sidebar.push(currentGroup)
+  }
+  if (!currentGroup) {
+    errors.push(`example ${entry.slug} appears before the first category`)
+    continue
+  }
+  currentGroup.items.push({ text: entry.title, link: '/' + entry.slug })
+}
+for (const cat of categories) {
+  if (!sidebar.some((g) => g.text === cat.text)) {
+    errors.push(`category start slug not found: ${cat.from}`)
+  }
+}
 writeFileSync(
   join(docsDir, '.vitepress', 'sidebar.json'),
   JSON.stringify(sidebar, null, 2) + '\n',

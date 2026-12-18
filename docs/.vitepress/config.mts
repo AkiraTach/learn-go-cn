@@ -18,7 +18,7 @@ export default defineConfig({
       { text: '英文原站', link: 'https://gobyexample.com/' },
     ],
 
-    sidebar: [{ text: 'Go 示例', items: sidebar }],
+    sidebar,
 
     search: {
       provider: 'local',
