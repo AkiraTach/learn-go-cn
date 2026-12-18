@@ -55,20 +55,30 @@ func main() {
 
 ```go
 	doIncrement := func(name string, n int) {
-		for i := 0; i < n; i++ {
+		for range n {
 			c.inc(name)
 		}
-		wg.Done()
 	}
 ```
 
 同时运行多个 goroutines;请注意，它们都访问相同的 `Container`，其中两个访问相同的计数器。
 
 ```go
-	wg.Add(3)
-	go doIncrement("a", 10000)
-	go doIncrement("a", 10000)
-	go doIncrement("b", 10000)
+	wg.Go(func() {
+		doIncrement("a", 10000)
+	})
+```
+
+```go
+	wg.Go(func() {
+		doIncrement("a", 10000)
+	})
+```
+
+```go
+	wg.Go(func() {
+		doIncrement("b", 10000)
+	})
 ```
 
 等待上面的 goroutines 都执行结束

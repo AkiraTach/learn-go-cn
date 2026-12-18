@@ -39,7 +39,7 @@ func main() {
 我们运行程序时，通过通道，成功的将消息 `"ping"` 从一个协程传送到了另一个协程中。
 
 ```sh
-$ go run channels.go
+$ go run channels.go 
 ping
 ```
 

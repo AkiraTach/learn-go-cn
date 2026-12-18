@@ -50,13 +50,20 @@ func main() {
 
 ```go
 	<-done
+```
+
+从已关闭的通道读取会立即成功，并返回底层类型的零值。可选的第二个返回值：如果接收到的值来自一次成功的发送操作，则为 `true`；如果是因为通道已关闭且为空而产生的零值，则为 `false`。
+
+```go
+	_, ok := <-jobs
+	fmt.Println("received more jobs:", ok)
 }
 ```
 
 ## 运行
 
 ```sh
-$ go run closing-channels.go
+$ go run closing-channels.go 
 sent job 1
 received job 1
 sent job 2
@@ -65,6 +72,7 @@ sent job 3
 received job 3
 sent all jobs
 received all jobs
+received more jobs: false
 ```
 
 根据 `关闭通道` 的思想，可以引出我们的下一个示例：遍历通道。

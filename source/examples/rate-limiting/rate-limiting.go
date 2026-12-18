@@ -36,7 +36,7 @@ func main() {
 	burstyLimiter := make(chan time.Time, 3)
 
 	// 填充通道，表示允许的爆发（bursts）。
-	for i := 0; i < 3; i++ {
+	for range 3 {
 		burstyLimiter <- time.Now()
 	}
 

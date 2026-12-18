@@ -21,7 +21,7 @@ func main() {
 我们将使用一个无符号整型（永远是正整数）变量来表示这个计数器。
 
 ```go
-	var ops uint64
+	var ops atomic.Uint64
 ```
 
 WaitGroup 帮助我们等待所有协程完成它们的工作。
@@ -33,22 +33,17 @@ WaitGroup 帮助我们等待所有协程完成它们的工作。
 我们会启动 50 个协程，并且每个协程会将计数器递增 1000 次。
 
 ```go
-	for i := 0; i < 50; i++ {
-		wg.Add(1)
+	for range 50 {
+		wg.Go(func() {
+			for range 1000 {
 ```
 
-使用 `AddUint64` 来让计数器自动增加，使用 `&` 语法给定 `ops` 的内存地址。
+使用 `Add` 原子地递增计数器。
 
 ```go
-		go func() {
-			for c := 0; c < 1000; c++ {
-```
-
-```go
-				atomic.AddUint64(&ops, 1)
+				ops.Add(1)
 			}
-			wg.Done()
-		}()
+		})
 	}
 ```
 
@@ -61,7 +56,7 @@ WaitGroup 帮助我们等待所有协程完成它们的工作。
 现在可以安全的访问 `ops`，因为我们知道，此时没有协程写入 `ops`，此外，还可以使用 `atomic.LoadUint64` 之类的函数，在原子更新的同时安全地读取它们。
 
 ```go
-	fmt.Println("ops:", ops)
+	fmt.Println("ops:", ops.Load())
 }
 ```
 

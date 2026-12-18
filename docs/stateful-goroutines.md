@@ -36,8 +36,8 @@ func main() {
 和前面的例子一样，我们会计算操作执行的次数。
 
 ```go
-	var readOps uint64
-	var writeOps uint64
+	var readOps atomic.Uint64
+	var writeOps atomic.Uint64
 ```
 
 其他协程将通过 `reads` 和 `writes` 通道来发布 `读` 和 `写` 请求。
@@ -67,7 +67,7 @@ func main() {
 启动 100 个协程通过 `reads` 通道向拥有 state 的协程发起读取请求。每个读取请求需要构造一个 `readOp`，发送它到 `reads` 通道中，并通过给定的 `resp` 通道接收结果。
 
 ```go
-	for r := 0; r < 100; r++ {
+	for range 100 {
 		go func() {
 			for {
 				read := readOp{
@@ -75,7 +75,7 @@ func main() {
 					resp: make(chan int)}
 				reads <- read
 				<-read.resp
-				atomic.AddUint64(&readOps, 1)
+				readOps.Add(1)
 				time.Sleep(time.Millisecond)
 			}
 		}()
@@ -85,7 +85,7 @@ func main() {
 用相同的方法启动 10 个写操作。
 
 ```go
-	for w := 0; w < 10; w++ {
+	for range 10 {
 		go func() {
 			for {
 				write := writeOp{
@@ -94,7 +94,7 @@ func main() {
 					resp: make(chan bool)}
 				writes <- write
 				<-write.resp
-				atomic.AddUint64(&writeOps, 1)
+				writeOps.Add(1)
 				time.Sleep(time.Millisecond)
 			}
 		}()
@@ -107,13 +107,11 @@ func main() {
 	time.Sleep(time.Second)
 ```
 
-最后，获取并报告 `ops` 值。
+最后，报告 `ops` 值。
 
 ```go
-	readOpsFinal := atomic.LoadUint64(&readOps)
-	fmt.Println("readOps:", readOpsFinal)
-	writeOpsFinal := atomic.LoadUint64(&writeOps)
-	fmt.Println("writeOps:", writeOpsFinal)
+	fmt.Println("readOps:", readOps.Load())
+	fmt.Println("writeOps:", writeOps.Load())
 }
 ```
 

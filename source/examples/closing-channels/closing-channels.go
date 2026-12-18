@@ -39,4 +39,11 @@ func main() {
 
 	// 使用前面学到的[通道同步](channel-synchronization)方法等待任务结束。
 	<-done
+
+	// 从已关闭的通道读取会立即成功，并返回底层类型的零值。
+	// 可选的第二个返回值：如果接收到的值来自一次成功的发送操作，
+	// 则为 `true`；如果是因为通道已关闭且为空而产生的零值，
+	// 则为 `false`。
+	_, ok := <-jobs
+	fmt.Println("received more jobs:", ok)
 }

@@ -40,7 +40,7 @@ func main() {
 我们使用 `select` 关键字来同时等待这两个值，并打印各自接收到的值。
 
 ```go
-	for i := 0; i < 2; i++ {
+	for range 2 {
 		select {
 		case msg1 := <-c1:
 			fmt.Println("received", msg1)
