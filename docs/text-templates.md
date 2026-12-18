@@ -115,4 +115,3 @@ Range: Go Rust C++ C#
 ## 进阶
 
 - [Web 实战：html/template 模板](/web/templates)：自动转义与页面渲染
-- [商城实战：项目骨架](/shop/01-skeleton)：embed 打包模板的真实用法

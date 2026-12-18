@@ -10,8 +10,7 @@
     "docs:build": "vitepress build docs",
     "docs:dev": "vitepress dev docs",
     "docs:preview": "vitepress preview docs",
-    "convert:web": "node scripts/convert-web.mjs",
-    "convert:reading": "node scripts/convert-reading.mjs"
+    "convert:web": "node scripts/convert-web.mjs"
   },
   "type": "module",
   "version": "1.0.0"

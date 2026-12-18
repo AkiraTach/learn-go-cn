@@ -87,7 +87,7 @@ err = db.QueryRowContext(ctx,
 
 ## 5. 原子扣减与事务
 
-商城防超卖的核心写法——条件更新——在 PostgreSQL 上原样成立：
+防超卖的核心写法——条件更新——在 PostgreSQL 上原样成立：
 
 ```go [main.go]
 res, err := db.ExecContext(ctx,
@@ -152,7 +152,7 @@ ALL CHECKS PASSED
 | 类型 | 动态类型，亲和性转换 | 严格类型，jsonb/数组/范围类型 |
 | 适合 | 单机应用、桌面/嵌入式、读多写少 | 多实例 Web 服务、写并发高、数据量大 |
 
-经验法则：单实例部署、写并发不高时 SQLite 更简单也足够快；一旦需要多实例部署、或写事务开始排队成为瓶颈，就迁 PostgreSQL。本站的商城实战最后一章会把 go-shop 实际迁一遍。
+经验法则：单实例部署、写并发不高时 SQLite 更简单也足够快；一旦需要多实例部署、或写事务开始排队成为瓶颈，就迁 PostgreSQL。
 
 ## 练习
 

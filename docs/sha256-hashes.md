@@ -62,5 +62,4 @@ sha256 this string
 
 ## 进阶
 
-- [商城实战：支付回调](/shop/06-payment)：HMAC-SHA256 验签的完整流程
 - [Web 实战：安全最佳实践](/web/security)：哈希在 Web 安全中的位置

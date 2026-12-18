@@ -75,4 +75,3 @@ exiting
 ## 进阶
 
 - [Web 实战：构建、部署与优雅关闭](/web/deployment)：信号处理与优雅关闭的完整方案
-- [商城实战：部署](/shop/10-deployment)：单二进制的部署与回滚

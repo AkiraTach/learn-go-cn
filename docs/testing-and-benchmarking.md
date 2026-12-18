@@ -130,4 +130,3 @@ ok  	examples/testing-and-benchmarking	0.351s
 ## 进阶
 
 - [Web 实战：测试与模糊测试](/web/testing-fuzzing)：模糊测试与处理函数测试
-- [经典译文：SQLite 是如何测试的](/reading/how-sqlite-is-tested)：100% 分支覆盖的工程实践

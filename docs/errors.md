@@ -117,4 +117,3 @@ can't work with it
 ## 进阶
 
 - [Web 实战：database/sql](/web/database-sql)：数据库错误的传播与处理
-- [商城实战：支付回调](/shop/06-payment)：幂等处理中的错误分类

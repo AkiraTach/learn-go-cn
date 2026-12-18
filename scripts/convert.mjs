@@ -155,12 +155,11 @@ const slugs = new Set(entries.map((e) => e.slug))
 const errors = []
 mkdirSync(docsDir, { recursive: true })
 
-// Cross-links from example pages into the Web, shop and reading tracks.
+// Cross-links from example pages into the Web track.
 const advancedLinks = {
   'http-servers': [
     { text: 'Web 实战：net/http 第一个 Web 服务', href: '/web/net-http', note: '处理函数、JSON 响应与生产级超时' },
     { text: 'Web 实战：Go 1.22 路由增强', href: '/web/routing', note: '方法路由与路径参数' },
-    { text: '商城实战：项目骨架', href: '/shop/01-skeleton', note: '真实商城的服务装配' },
   ],
   'http-clients': [
     { text: 'Web 实战：net/http 第一个 Web 服务', href: '/web/net-http', note: '请求与响应的完整图景' },
@@ -170,48 +169,36 @@ const advancedLinks = {
   ],
   'text-templates': [
     { text: 'Web 实战：html/template 模板', href: '/web/templates', note: '自动转义与页面渲染' },
-    { text: '商城实战：项目骨架', href: '/shop/01-skeleton', note: 'embed 打包模板的真实用法' },
   ],
   'testing-and-benchmarking': [
     { text: 'Web 实战：测试与模糊测试', href: '/web/testing-fuzzing', note: '模糊测试与处理函数测试' },
-    { text: '经典译文：SQLite 是如何测试的', href: '/reading/how-sqlite-is-tested', note: '100% 分支覆盖的工程实践' },
   ],
   'embed-directive': [
-    { text: '商城实战：项目骨架', href: '/shop/01-skeleton', note: '模板、静态文件与建表 SQL 全部 embed 进单二进制' },
     { text: 'Web 实战：项目结构与模块布局', href: '/web/project-layout', note: 'embed 在项目布局中的位置' },
   ],
   'context': [
     { text: 'Web 实战：中间件、表单与静态文件', href: '/web/middleware', note: '用 Context 在中间件间传递请求数据' },
-    { text: '商城实战：用户与会话', href: '/shop/02-users-sessions', note: '会话中间件的真实实现' },
   ],
   'sha256-hashes': [
-    { text: '商城实战：支付回调', href: '/shop/06-payment', note: 'HMAC-SHA256 验签的完整流程' },
     { text: 'Web 实战：安全最佳实践', href: '/web/security', note: '哈希在 Web 安全中的位置' },
   ],
   'mutexes': [
-    { text: '商城实战：商品与库存', href: '/shop/03-catalog-inventory', note: '原子扣减与数据库行锁的取舍' },
     { text: 'Web 实战：PostgreSQL 实战', href: '/web/postgresql', note: '条件更新防超卖' },
   ],
   'atomic-counters': [
-    { text: '商城实战：商品与库存', href: '/shop/03-catalog-inventory', note: '把原子操作落到数据库条件更新' },
   ],
   'timers': [
-    { text: '商城实战：下单与订单状态机', href: '/shop/05-orders', note: '30 分钟未支付自动取消的定时任务' },
   ],
   'goroutines': [
-    { text: '商城实战：下单与订单状态机', href: '/shop/05-orders', note: '后台超时取消协程' },
   ],
   'logging': [
     { text: 'Web 实战：结构化日志 slog', href: '/web/slog', note: '生产级结构化日志' },
-    { text: '商城实战：管理后台与审计日志', href: '/shop/08-admin-audit', note: '审计日志的真实设计' },
   ],
   'signals': [
     { text: 'Web 实战：构建、部署与优雅关闭', href: '/web/deployment', note: '信号处理与优雅关闭的完整方案' },
-    { text: '商城实战：部署', href: '/shop/10-deployment', note: '单二进制的部署与回滚' },
   ],
   'errors': [
     { text: 'Web 实战：database/sql', href: '/web/database-sql', note: '数据库错误的传播与处理' },
-    { text: '商城实战：支付回调', href: '/shop/06-payment', note: '幂等处理中的错误分类' },
   ],
   'json': [
     { text: 'Web 实战：net/http 第一个 Web 服务', href: '/web/net-http', note: 'JSON 响应的完整处理' },

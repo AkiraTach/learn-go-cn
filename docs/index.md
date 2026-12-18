@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Go 学习之路
-  text: 从示例到真实项目
-  tagline: 85 个带注释的示例、Web 开发实战、一个能真实卖货的商城、五篇经典译文
+  text: 从示例到 Web 实战
+  tagline: 85 个带注释的示例，加 15 章 Web 开发实战
   actions:
     - theme: brand
       text: 开始学习
@@ -12,24 +12,19 @@ hero:
     - theme: alt
       text: Web 实战
       link: /web/environment
-    - theme: alt
-      text: 商城实战
-      link: /shop/01-skeleton
 
 features:
   - title: 带注释的示例
     details: 85 个可运行的 Go 程序，代码旁配逐段中文讲解，读代码即是学语言。
   - title: Web 开发实战
     details: net/http、路由、模板、中间件、数据库与部署，用标准库写出生产级 Web 服务。
-  - title: 真实项目
-    details: 从零写一个能卖货的商城：会话、库存、订单状态机、支付回调、部署，全部实跑验证。
-  - title: 经典译文
-    details: Paul Graham、Rob Pike、Ken Thompson 等五篇经典文章的全文翻译，学完技术读思想。
+  - title: 学以致用
+    details: 示例页配「进阶」链接，学完一个知识点就能跳到 Web 实战里看它在真实服务中的用法。
 ---
 
 ## 学习路径
 
-四个阶段，从语言到项目再到思想：
+两个阶段，先学语言，再写服务：
 
 ### 第一阶段：示例学语言
 
@@ -48,13 +43,6 @@ features:
 
 15 章：环境准备、项目布局、测试与模糊测试、net/http、Go 1.22 路由、模板、Wiki 实战、中间件、database/sql、PostgreSQL、slog、安全、Effective Go、部署、Todo 综合实战。
 
-### 第三阶段：[实战项目：从零写一个商城](/shop/01-skeleton)
-
-11 章：项目骨架、用户与会话、商品与库存、购物车与优惠券、订单状态机、支付回调、发货与评价、管理后台、限流与安全、部署、迁移到 PostgreSQL。代码全部来自一个真实运行的商城。
-
-### 第四阶段：[经典译文](/reading/hundred-year-language)
-
-五篇全文翻译：[百年后的编程语言](/reading/hundred-year-language)（Paul Graham）、[少即是指数级的多](/reading/less-is-exponentially-more)（Rob Pike）、[SQLite 是如何测试的](/reading/how-sqlite-is-tested)（D. Richard Hipp）、[我们的软件依赖问题](/reading/our-software-dependency-problem)（Russ Cox）、[对信任的信任的反思](/reading/trusting-trust)（Ken Thompson）。
 
 ## 关于本站
 

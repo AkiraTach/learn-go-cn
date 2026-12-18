@@ -92,5 +92,4 @@ map[a:20000 b:10000]
 
 ## 进阶
 
-- [商城实战：商品与库存](/shop/03-catalog-inventory)：原子扣减与数据库行锁的取舍
 - [Web 实战：PostgreSQL 实战](/web/postgresql)：条件更新防超卖
