@@ -13,7 +13,8 @@ a
 {1 [apple peach]}
 apple
 {"apple":5,"lettuce":7}
+{1 [apple peach]}
 
 # 至此，我们已经学习了基本的 Go JSON 知识，如果想要获取更多的信息，
-# 请查阅 [JSON and Go](http://blog.golang.org/2011/01/json-and-go.html) 博文
-# 和 [JSON package docs](http://golang.org/pkg/encoding/json/)。
+# 请查阅 [JSON and Go](https://go.dev/blog/json) 博文
+# 和 [JSON 包文档](https://pkg.go.dev/encoding/json/v2)。

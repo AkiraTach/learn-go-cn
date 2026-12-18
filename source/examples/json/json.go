@@ -4,9 +4,10 @@
 package main
 
 import (
-	"encoding/json"
+	"bytes"
+	"encoding/json/v2"
 	"fmt"
-	"os"
+	"strings"
 )
 
 // 下面我们将使用这两个结构体来演示自定义类型的编码和解码。
@@ -67,10 +68,12 @@ func main() {
 	byt := []byte(`{"num":6.13,"strs":["a","b"]}`)
 
 	// 我们需要提供一个 JSON 包可以存放解码数据的变量。
-	// 这里的 `map[string]interface{}` 是一个键为 string，值为任意值的 map。
-	var dat map[string]interface{}
+	// 这里的 `map[string]any` 是一个键为 string，值为任意值的 map。
+	var dat map[string]any
 
 	// 这是实际的解码，以及相关错误的检查。
+	// 为了简洁起见，我们在这些示例中忽略了错误处理；
+	// 在实际代码中，你应该始终检查错误并作出相应处理。
 	if err := json.Unmarshal(byt, &dat); err != nil {
 		panic(err)
 	}
@@ -82,7 +85,7 @@ func main() {
 	fmt.Println(num)
 
 	// 访问嵌套的值需要一系列的转化。
-	strs := dat["strs"].([]interface{})
+	strs := dat["strs"].([]any)
 	str1 := strs[0].(string)
 	fmt.Println(str1)
 
@@ -91,15 +94,22 @@ func main() {
 	// 并在访问解码后的数据时不需要类型断言。
 	str := `{"page": 1, "fruits": ["apple", "peach"]}`
 	res := response2{}
-	json.Unmarshal([]byte(str), &res)
+	_ = json.Unmarshal([]byte(str), &res)
 	fmt.Println(res)
 	fmt.Println(res.Fruits[0])
 
 	// 在上面例子的标准输出上，
-	// 我们总是使用 byte和 string 作为数据和 JSON 表示形式之间的中介。
-	// 当然，我们也可以像 `os.Stdout` 一样直接将 JSON 编码流传输到
-	// `os.Writer` 甚至 HTTP 响应体。
-	enc := json.NewEncoder(os.Stdout)
+	// 我们总是使用 byte 和 string 作为数据和 JSON 表示形式之间的中介。
+	// 当然，我们也可以直接将 JSON 编码流式传输到
+	// `io.Writer`（比如 `os.Stdout`），甚至 HTTP 响应体。
 	d := map[string]int{"apple": 5, "lettuce": 7}
-	enc.Encode(d)
+	var buf bytes.Buffer
+	_ = json.MarshalWrite(&buf, d)
+	fmt.Println(buf.String())
+
+	// 从 `io.Reader`（比如 `os.Stdin` 或 HTTP 请求体）流式读取，
+	// 使用 `json.UnmarshalRead`。
+	res1 := response2{}
+	_ = json.UnmarshalRead(strings.NewReader(str), &res1)
+	fmt.Println(res1)
 }
