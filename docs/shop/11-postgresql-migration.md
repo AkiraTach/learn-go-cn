@@ -51,7 +51,7 @@ SQLite 的 `_pragma` 参数（WAL、busy_timeout、外键开关）在 PostgreSQL
 
 ## 3. 方言差异：三处必改
 
-**占位符**：`?` 全部换成 `$1、$2…`。商城的 SQL 集中在各模块的 store 层，用编辑器全局替换后逐条检查编号顺序。
+**占位符**：`?` 全部换成 `$1、$2…`。商城的 SQL 集中在各域包的数据函数里，用编辑器全局替换后逐条检查编号顺序。
 
 **自增主键**：SQLite 的 `INTEGER PRIMARY KEY AUTOINCREMENT` 换成 `BIGSERIAL PRIMARY KEY`；取新 ID 从 `LastInsertId()` 换成 `RETURNING id`：
 
@@ -60,12 +60,16 @@ SQLite 的 `_pragma` 参数（WAL、busy_timeout、外键开关）在 PostgreSQL
 CREATE TABLE users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   created_at INTEGER NOT NULL
 );
 -- PostgreSQL
 CREATE TABLE users (
   id BIGSERIAL PRIMARY KEY,
   username TEXT NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ```
@@ -138,4 +142,4 @@ ALL CHECKS PASSED
 - 迁移的触发条件是多实例或写并发瓶颈，不是「PG 更高级」
 - database/sql 接口不变，改动集中在驱动、占位符、主键与时间列
 - 数据搬运一个事务完成，失败自动回滚
-- 核心业务 SQL（防超卖、状态机、幂等）语义不变，这是当初把 SQL 收敛在 store 层的回报
+- 核心业务 SQL（防超卖、状态机、幂等）语义不变，这是当初把 SQL 收敛在各域包数据函数里的回报
